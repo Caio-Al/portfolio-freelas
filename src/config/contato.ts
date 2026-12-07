@@ -1,15 +1,15 @@
 /**
  * Dados de contato e textos editáveis do portfólio.
- * Troque os valores de exemplo antes de publicar.
+ * Edite aqui para mudar contatos, prazos e textos do site.
  */
 export const contato = {
   nome: "Caio Alves",
   titulo: "Desenvolvedor full-stack",
   /** Só números, com DDI e DDD. Ex.: 5511987654321 */
-  whatsapp: "5511999999999",
-  email: "contato@caioalves.dev",
-  github: "https://github.com/caioalves",
-  linkedin: "https://www.linkedin.com/in/caioalves",
+  whatsapp: "5577988070495",
+  email: "caionascimento60@gmail.com",
+  github: "https://github.com/Caio-Al",
+  linkedin: "https://www.linkedin.com/in/caio-alves-062b08200",
   local: "Atendimento remoto para todo o Brasil",
   tempoResposta: "1 dia útil",
   garantiaDias: 30,

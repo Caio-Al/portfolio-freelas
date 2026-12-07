@@ -9,9 +9,9 @@ Portfólio comercial em Next.js (App Router), TypeScript e Tailwind CSS, com tr�
 | `/demos/sistema` | FluxoOS: ordens de serviço, quadro de etapas e cobrança Pix (dados em `localStorage`) |
 | `/demos/automacao` | AutoSheet: limpeza de CSV, log, antes e depois, download e relatório |
 
-## Antes de publicar
+## Onde editar
 
-Edite `src/config/contato.ts`: WhatsApp, e-mail, GitHub, LinkedIn, prazos do simulador e tempo de resposta.
+Contatos, prazos do simulador e tempo de resposta ficam em `src/config/contato.ts`. A foto da seção "Quem escreve o código" é `public/foto-caio.jpg` (proporção 4:5).
 
 ## Rodar
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { IconeGithub, IconeLinkedin, IconeWhatsapp } from "@/components/icones-marca";
 import { contato, linkWhatsapp } from "@/config/contato";
 import { SimuladorPrazo } from "@/components/portfolio/simulador-prazo";
 import { CopiarEmail } from "@/components/portfolio/copiar-email";
@@ -108,7 +109,7 @@ export default function Home() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-[3px] border-[1.5px] border-tinta px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-tinta hover:text-papel"
           >
-            <MessageCircle aria-hidden className="size-4" />
+            <IconeWhatsapp className="size-4" />
             WhatsApp
           </a>
         </div>
@@ -135,7 +136,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-[3px] bg-tinta px-5 py-3.5 text-[15px] font-semibold text-papel transition-colors hover:bg-tinta-2"
               >
-                <MessageCircle aria-hidden className="size-4" />
+                <IconeWhatsapp className="size-4" />
                 Chamar no WhatsApp
               </a>
               <a
@@ -230,16 +231,31 @@ export default function Home() {
                 <h2 id="stack-titulo" className="t-display text-[clamp(2.4rem,5vw,4.2rem)]">
                   Quem escreve o código
                 </h2>
-                <div className="mt-6 flex items-center gap-4">
-                  <span aria-hidden className="t-display grid size-16 shrink-0 place-items-center rounded-[3px] bg-tinta text-[30px] text-papel">
-                    CA
-                  </span>
-                  <p className="text-[15px] leading-snug">
+                <figure className="mt-7 grid grid-cols-[minmax(0,8.5rem)_1fr] items-end gap-5 sm:grid-cols-[minmax(0,11rem)_1fr] lg:max-w-[17rem] lg:grid-cols-1 lg:gap-4">
+                  <Image
+                    src="/foto-caio.jpg"
+                    alt={`Foto de ${contato.nome}`}
+                    width={740}
+                    height={925}
+                    sizes="(min-width: 1024px) 272px, (min-width: 640px) 176px, 136px"
+                    className="aspect-[4/5] h-auto w-full rounded-[3px] border-[1.5px] border-tinta bg-papel-2 object-cover"
+                  />
+                  <figcaption className="text-[15px] leading-snug">
                     <span className="font-semibold">{contato.nome}</span>
                     <br />
                     <span className="text-grafite">{contato.local}</span>
-                  </p>
-                </div>
+                    <span className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                      <a href={contato.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold hover:underline underline-offset-4">
+                        <IconeGithub className="size-4" />
+                        GitHub
+                      </a>
+                      <a href={contato.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold hover:underline underline-offset-4">
+                        <IconeLinkedin className="size-4" />
+                        LinkedIn
+                      </a>
+                    </span>
+                  </figcaption>
+                </figure>
                 <p className="mt-6 max-w-[28rem] text-[16px] leading-relaxed text-tinta/85">
                   Trabalho sem equipe terceirizada. Quem escreve o código do seu projeto é a mesma pessoa que
                   responde as suas mensagens e faz a entrega.
@@ -309,7 +325,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-marca px-5 py-4 text-[16px] font-bold text-tinta transition-colors hover:bg-[#f7e46a]"
               >
-                <MessageCircle aria-hidden className="size-5" />
+                <IconeWhatsapp className="size-5" />
                 Chamar no WhatsApp
               </a>
               <CopiarEmail email={contato.email} />
@@ -323,10 +339,16 @@ export default function Home() {
           <p>As três demos rodam inteiras no seu navegador. Nenhum dado sai do seu computador.</p>
           <ul className="flex gap-5">
             <li>
-              <a href={contato.github} target="_blank" rel="noopener noreferrer" className="hover:text-papel hover:underline underline-offset-4">GitHub</a>
+              <a href={contato.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-papel hover:underline underline-offset-4">
+                <IconeGithub className="size-4" />
+                GitHub
+              </a>
             </li>
             <li>
-              <a href={contato.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-papel hover:underline underline-offset-4">LinkedIn</a>
+              <a href={contato.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-papel hover:underline underline-offset-4">
+                <IconeLinkedin className="size-4" />
+                LinkedIn
+              </a>
             </li>
           </ul>
         </div>

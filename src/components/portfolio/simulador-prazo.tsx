@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle } from "lucide-react";
+import { IconeWhatsapp } from "@/components/icones-marca";
 import { contato, linkWhatsapp, prazos } from "@/config/contato";
 import { ddmm, ddmmaaaa, deChave, diasCorridos, nomeDia, somarDiasUteis, useHoje } from "@/lib/datas";
 
@@ -87,7 +87,7 @@ export function SimuladorPrazo() {
           rel="noopener noreferrer"
           className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-[3px] bg-tinta px-4 py-3 text-[15px] font-semibold text-papel transition-colors hover:bg-tinta-2"
         >
-          <MessageCircle aria-hidden className="size-4" />
+          <IconeWhatsapp className="size-4" />
           Enviar essa data no WhatsApp
         </a>
       </div>

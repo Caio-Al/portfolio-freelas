@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CalendarCheck, Check, Clock, MessageCircle, RotateCcw } from "lucide-react";
+import { CalendarCheck, Check, Clock, RotateCcw } from "lucide-react";
+import { IconeWhatsapp } from "@/components/icones-marca";
 import { chaveData, ddmm, ddmmaaaa, deChave, nomeDia, nomeMes, useHoje } from "@/lib/datas";
 import { idCurto } from "@/lib/formato";
 import { horariosLivres, nomePeriodo, procedimentos, type ProcedimentoId } from "./dados";
@@ -463,7 +464,7 @@ export function PreAgendamento() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-marinho px-5 py-3 text-sm font-semibold text-pedra-2 transition-colors hover:bg-marinho-2"
               >
-                <MessageCircle aria-hidden className="size-4" />
+                <IconeWhatsapp className="size-4" />
                 Enviar pelo WhatsApp
               </a>
               <button
