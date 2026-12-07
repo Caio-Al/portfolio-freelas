@@ -235,8 +235,8 @@ export default function Home() {
                   <Image
                     src="/foto-caio.jpg"
                     alt={`Foto de ${contato.nome}`}
-                    width={740}
-                    height={925}
+                    width={896}
+                    height={1120}
                     sizes="(min-width: 1024px) 272px, (min-width: 640px) 176px, 136px"
                     className="aspect-[4/5] h-auto w-full rounded-[3px] border-[1.5px] border-tinta bg-papel-2 object-cover"
                   />
