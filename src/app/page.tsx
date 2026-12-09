@@ -4,7 +4,22 @@ import { IconeGithub, IconeLinkedin, IconeWhatsapp } from "@/components/icones-m
 import { contato, linkWhatsapp } from "@/config/contato";
 import { SimuladorPrazo } from "@/components/portfolio/simulador-prazo";
 import { CopiarEmail } from "@/components/portfolio/copiar-email";
-import { PreviaAutomacao, PreviaLanding, PreviaSistema } from "@/components/portfolio/previas";
+import { PreviaAutomacao, PreviaLanding, PreviaSistema, PreviaTablekeep } from "@/components/portfolio/previas";
+
+/** Projeto em destaque, mostrado antes da lista de serviços. */
+const destaque = {
+  nome: "Tablekeep",
+  titulo: "Tablekeep — Plataforma de Agendamento e Gestão para Mesas de RPG",
+  descricao:
+    "SaaS completo em Next.js 16, TypeScript e Supabase (RLS) com página pública de reservas, conversão automática de fuso horário, livro-razão de pagamentos, geração de convites .ics e relay seguro de webhooks do Discord. Cobertura com 138 testes unitários + 28 checagens de RLS em Postgres em memória.",
+  sobre: "reservas, pagamentos e Sessão Zero para mestres de RPG",
+  aoVivo: "https://tablekeep-sable.vercel.app",
+  codigo: "https://github.com/Caio-Al/tablekeep",
+  numeros: [
+    { valor: "138", rotulo: "testes unitários" },
+    { valor: "28", rotulo: "checagens de RLS no Postgres" },
+  ],
+};
 
 const servicos = [
   {
@@ -159,6 +174,66 @@ export default function Home() {
           </div>
           <div className="lg:col-span-5">
             <SimuladorPrazo />
+          </div>
+        </section>
+
+        {/* Projeto em destaque */}
+        <section id="destaque" aria-labelledby="destaque-titulo" className="scroll-mt-4 border-t-[1.5px] border-tinta">
+          <div className={`${container} grid gap-10 py-16 lg:grid-cols-12 lg:py-24`}>
+            <div className="flex flex-col lg:col-span-5">
+              <p className="w-fit bg-marca px-2 py-1 text-[13px] font-bold">Projeto em destaque</p>
+              <h2 id="destaque-titulo" className="t-display mt-5 text-[clamp(2rem,3.4vw,3rem)]">
+                {destaque.titulo}
+              </h2>
+              <p className="mt-5 text-[16px] leading-relaxed text-tinta/85">{destaque.descricao}</p>
+              <dl className="mt-8 grid max-w-[34rem] grid-cols-2 gap-x-6 border-t border-linha pt-5">
+                {destaque.numeros.map((n) => (
+                  <div key={n.rotulo} className="flex flex-col">
+                    <dt className="order-last mt-1.5 text-sm text-grafite">{n.rotulo}</dt>
+                    <dd className="num text-[clamp(1.6rem,2.4vw,2rem)] leading-none">{n.valor}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="lg:col-span-7">
+              <a
+                href={destaque.aoVivo}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={-1}
+                aria-hidden
+                className="block transition-transform duration-200 hover:-translate-y-0.5"
+              >
+                <PreviaTablekeep />
+              </a>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-[15px]">
+                  <span className="font-semibold">{destaque.nome}</span>
+                  <span className="text-grafite">: {destaque.sobre}</span>
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={destaque.codigo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-[3px] border-[1.5px] border-tinta px-4 py-2 text-sm font-semibold transition-colors hover:bg-tinta hover:text-papel"
+                  >
+                    <IconeGithub className="size-4" />
+                    Ver código
+                    <span className="sr-only"> do {destaque.nome} no GitHub (abre em nova aba)</span>
+                  </a>
+                  <a
+                    href={destaque.aoVivo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-[3px] bg-tinta px-4 py-2.5 text-sm font-semibold text-papel transition-colors hover:bg-tinta-2"
+                  >
+                    Testar ao vivo
+                    <span className="sr-only"> o {destaque.nome} (abre em nova aba)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

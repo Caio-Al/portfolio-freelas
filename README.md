@@ -11,7 +11,7 @@ Portfólio comercial em Next.js (App Router), TypeScript e Tailwind CSS, com tr�
 
 ## Onde editar
 
-Contatos, prazos do simulador e tempo de resposta ficam em `src/config/contato.ts`. A foto da seção "Quem escreve o código" é `public/foto-caio.jpg` (proporção 4:5).
+Contatos, prazos do simulador e tempo de resposta ficam em `src/config/contato.ts`. O projeto em destaque (Tablekeep, com link ao vivo e do código) é o objeto `destaque` em `src/app/page.tsx`; o print dele é `public/projetos/tablekeep.jpg` (1440×900). A foto da seção "Quem escreve o código" é `public/foto-caio.jpg` (proporção 4:5).
 
 ## Rodar
 

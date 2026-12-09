@@ -1,11 +1,24 @@
+import Image from "next/image";
+
 /** Miniaturas das demos, desenhadas em HTML. Decorativas: o link real fica no botão. */
 
-function Janela({ caminho, children }: { caminho: string; children: React.ReactNode }) {
+function Janela({
+  caminho,
+  dominio = "caioalves.dev",
+  children,
+}: {
+  caminho: string;
+  dominio?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div aria-hidden className="overflow-hidden rounded-[6px] border-[1.5px] border-tinta bg-white select-none">
       <div className="flex items-center gap-2 border-b-[1.5px] border-tinta bg-papel-2 px-3 py-2">
         <span className="size-2 rounded-full bg-tinta/25" />
-        <span className="num truncate text-[11px] text-grafite">caioalves.dev{caminho}</span>
+        <span className="num truncate text-[11px] text-grafite">
+          {dominio}
+          {caminho}
+        </span>
       </div>
       <div className="aspect-[16/10] overflow-hidden">{children}</div>
     </div>
@@ -151,6 +164,22 @@ export function PreviaAutomacao() {
           ))}
         </div>
       </div>
+    </Janela>
+  );
+}
+
+/** Projeto em destaque: print real da página inicial do Tablekeep publicado (1440×900, 16:10). */
+export function PreviaTablekeep() {
+  return (
+    <Janela dominio="tablekeep-sable.vercel.app" caminho="">
+      <Image
+        src="/projetos/tablekeep.jpg"
+        alt=""
+        width={1440}
+        height={900}
+        sizes="(min-width: 1240px) 700px, (min-width: 1024px) 56vw, calc(100vw - 40px)"
+        className="h-full w-full object-cover object-top"
+      />
     </Janela>
   );
 }
